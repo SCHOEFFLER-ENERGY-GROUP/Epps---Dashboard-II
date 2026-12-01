@@ -809,10 +809,9 @@ const bonus = [
 
 // ---- MAP_STATUS_OVERRIDES ----
 // Tract ID -> status shown on the dashboard parcel map in place of the GIS layer's Mail_Status.
-// Keep until the GIS layer is updated. LA123-19N10E3-02: Joshua Travis Box acquired 11/03/26 (Jeremy's call;
-// the export has the tract as PARTIALLY ACQUIRED because the Eckard usufruct is still negotiating).
+// Use only until the GIS layer catches up, then remove the entry. Empty since 12/01/26: the GIS layer now has
+// LA123-19N10E3-02 as ACQUIRED itself (override added 11/03/26 for Joshua Travis Box's interest).
 const MAP_STATUS_OVERRIDES = {
-  'LA123-19N10E3-02': 'ACQUIRED',
 };
 
 // ---- NOTES_ANALYSIS ----
