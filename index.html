@@ -3552,8 +3552,10 @@ if(mvBackwardCount === 0){
     <div class="featured-left">
       <span class="badge">&check; No Backward Movement</span>
       <div>
-        <div class="featured-title">No landowners regressed in the pipeline this week</div>
-        <div class="featured-sub">All ${fmtInt(mvChangedTotal)} status change${mvChangedTotal===1?'':'s'} this week moved forward through the pipeline</div>
+        <div class="featured-title">${mvChangedTotal === 0 ? 'No landowners changed status this week' : 'No landowners regressed in the pipeline this week'}</div>
+        <div class="featured-sub">${mvChangedTotal === 0 ? 'No status changes this week; every landowner is where they were last week'
+          : mvChangedTotal === 1 ? 'The one status change this week moved forward through the pipeline'
+          : `All ${fmtInt(mvChangedTotal)} status changes this week moved forward through the pipeline`}</div>
       </div>
     </div>`;
 } else {
@@ -3562,7 +3564,7 @@ if(mvBackwardCount === 0){
       <span class="badge" style="color:var(--down); border-color:var(--down);">▼ Backward Movement</span>
       <div>
         <div class="featured-title">${mvBackwardCount} landowner${mvBackwardCount===1?'':'s'} regressed in the pipeline this week</div>
-        <div class="featured-sub">${fmtInt(mvChangedTotal - mvBackwardCount)} other status change${(mvChangedTotal - mvBackwardCount)===1?'':'s'} moved forward</div>
+        <div class="featured-sub">${(mvChangedTotal - mvBackwardCount) === 0 ? 'No other status changes this week' : `${fmtInt(mvChangedTotal - mvBackwardCount)} other status change${(mvChangedTotal - mvBackwardCount)===1?'':'s'} moved forward`}</div>
         ${mvBackwardDetailHtml()}
       </div>
     </div>`;
