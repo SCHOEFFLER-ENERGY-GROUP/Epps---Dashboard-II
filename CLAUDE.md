@@ -19,6 +19,7 @@ The user attaches `EPPS - Mapper Export - MM.DD.YY.xlsx` and says "update". Run 
    ```
    The stamp is the current America/Chicago time.
 4. Check: `node $T/epps_dump_datajs.js data.js check.json` must load, and `history` must end with `WEEK`.
+   Then expire map overrides the GIS layer has caught up with: `node $T/epps_expire_overrides.js data.js` (edits the scratch data.js; removes each `MAP_STATUS_OVERRIDES` entry whose status GIS already shows, keeps and lists the rest). If GIS can't be reached it changes nothing; say so.
 5. New status: if `epps_build_data.py` stops with `STATUS NOT IN Rob_Join HIERARCHY`, or Rob_Join has a status the dashboard doesn't know, add it to `ORDER` in `tools/epps_notes_themes.py` and, in `index.html`, to `STATUS_COLORS`, `STATUS_COLOR_MAP`, the fallback list next to `STATUS_HIERARCHY_LIST` and the Notes Analysis `const ST = [...]`. Tell the user which fallback colour you picked.
 6. Copy `data.js` into the repo, commit `Weekly update MM/DD/YY (Mapper Export MM.DD.YY)` and push to `main`. Vercel deploys in about a minute.
 7. Overview PDF: after Vercel has deployed (the live "Last updated" stamp shows the new run), follow `tools/RUNBOOK.md`:
@@ -27,4 +28,4 @@ The user attaches `EPPS - Mapper Export - MM.DD.YY.xlsx` and says "update". Run 
    python3 $T/make_overview.py overview.png "EPPS Dashboard - Overview - MM.DD.YY.pdf" <bonus figures from the Weekly Summary tab>
    ```
    Look at the PNG before building the PDF, then send the PDF to the user. This works in cloud sessions whose network access allows `epps-dashboard-ii.vercel.app`, `maps.segland.com`, `server.arcgisonline.com` and `unpkg.com`. If those are blocked, say the dashboard is updated and name the hosts to allow (or make the PDF from the desktop app, see the runbook).
-8. Reply briefly: landowners and acres by status vs `PREV`, status transitions, the commit, and the PDF.
+8. Reply briefly: landowners and acres by status vs `PREV`, status transitions, any map overrides expired or still active, the commit, and the PDF.

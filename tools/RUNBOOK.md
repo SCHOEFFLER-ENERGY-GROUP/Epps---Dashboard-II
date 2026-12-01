@@ -5,6 +5,7 @@
 - `epps_build_data.py`: `python3 epps_build_data.py export.xlsx "Nov 10" new.json` builds every weekly array from the export. Stops if a MAIL_STATUS isn't in the Rob_Join hierarchy.
 - `epps_notes_themes.py`: `python3 epps_notes_themes.py export.xlsx "<export file name>"` writes `notes_analysis_block.js`. Its `ORDER` list must hold every status (least to most advanced).
 - `epps_write_datajs.py`: `python3 epps_write_datajs.py base.js data.js "<stamp>" "<WEEK>" "<PREV WEEK>"` splices new.json + the notes block into base.js. prev.json must be the dump of base.js.
+- `epps_expire_overrides.js`: `node epps_expire_overrides.js data.js` reads the live GIS layer (through the deployed dashboard) and removes every `MAP_STATUS_OVERRIDES` entry whose status GIS already shows. Entries that still differ are kept and listed. Leaves data.js unchanged if GIS can't be loaded. Decided 12/01/26: an override expires as soon as GIS matches it.
 - Same-week rerun: base.js = the data.js from before that week's first commit. Verified 11/11/26: the 11.10.26 export rebuilt byte-for-byte to the live data.js.
 
 ## Statuses

@@ -808,9 +808,10 @@ const bonus = [
 ];
 
 // ---- MAP_STATUS_OVERRIDES ----
-// Tract ID -> status shown on the dashboard parcel map in place of the GIS layer's Mail_Status.
-// Use only until the GIS layer catches up, then remove the entry. Empty since 12/01/26: the GIS layer now has
-// LA123-19N10E3-02 as ACQUIRED itself (override added 11/03/26 for Joshua Travis Box's interest).
+// Tract ID -> status shown on the dashboard parcel map in place of the GIS layer's Mail_Status, e.g.
+//   'LA123-19N10E3-02': 'ACQUIRED',
+// An override expires once the GIS layer shows the same status: the weekly update runs
+// tools/epps_expire_overrides.js, which removes those entries. (LA123-19N10E3-02 expired 12/01/26.)
 const MAP_STATUS_OVERRIDES = {
 };
 
